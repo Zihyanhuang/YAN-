@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAN 會展情報站｜輔具・長照・遠距醫療・智慧醫療展覽公告</title>
+  <meta name="description" content="每週自動爬蟲更新之國內外輔具、長照、遠距醫療、智慧醫療展覽公告資訊平台" />
+
+  <!-- 圓體字型引入：Zen Maru Gothic（繁體中文圓體）+ Nunito（英文數字圓體） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- 頂部自動爬蟲排程狀態列 -->
+  <div class="crawler-banner">
+    <div class="container crawler-banner-inner">
+      <div class="crawler-status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>自動爬蟲模式運作中</span>
+        <span class="divider">•</span>
+        <span id="scheduleRuleText">每週一 09:00 自動更新</span>
+      </div>
+      <div class="crawler-meta">
+        <span>上次同步：<strong id="lastUpdatedText">載入中...</strong></span>
+        <span class="divider hide-sm">|</span>
+        <span>下次自動更新：<strong id="nextUpdateText">計算中...</strong></span>
+        <button type="button" class="btn-ghost-sm" id="openCrawlerModalBtn">
+          🤖 檢視爬蟲來源與排程
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主視覺 Header -->
+  <header class="hero">
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <span class="shape shape-1"></span>
+      <span class="shape shape-2"></span>
+      <span class="shape shape-3"></span>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>☀️ 國內外展覽資訊公告專區</span>
+          <span class="badge-tag">Auto-Update Weekly</span>
+        </div>
+        <h1>
+          輔具・長照・遠距醫療・智慧醫療<br />
+          <span class="highlight-underline">全球展覽公告情報站</span>
+        </h1>
+        <p class="hero-desc">
+          透過自動化爬蟲每週定時蒐集台北世貿、南港展覽館及歐美亞指標醫療照護展會資訊，經主題關鍵字自動分類，提供純淨、免手動維護的即時展覽篩選看板。
+        </p>
+      </div>
+
+      <div class="hero-stats" aria-label="展覽統計摘要">
+        <div class="stat-card">
+          <span class="stat-icon">🗓️</span>
+          <div>
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">收錄展覽總數</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🇹🇼</span>
+          <div>
+            <div class="stat-num" id="statDomestic">0</div>
+            <div class="stat-label">國內展覽資訊</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌏</span>
+          <div>
+            <div class="stat-num" id="statInternational">0</div>
+            <div class="stat-label">國外展覽資訊</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card-accent">
+          <span class="stat-icon">✨</span>
+          <div>
+            <div class="stat-num" id="statUpcoming">0</div>
+            <div class="stat-label">展出中 / 即將開展</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 多維度篩選控制面板 -->
+    <section class="filter-panel" aria-label="展覽篩選工具列">
+      <div class="filter-top-row">
+        <!-- 關鍵字搜尋 -->
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜尋展覽名稱、城市、場館或關鍵字（例如：ATLife、杜拜、移位機、5G）..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <!-- 年份與排序 -->
+        <div class="select-group">
+          <label class="select-wrap">
+            <span class="select-label">年份</span>
+            <select id="yearFilter">
+              <option value="all">全部年份</option>
+              <option value="2026">2026 年</option>
+              <option value="2027">2027 年</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="select-label">排序</span>
+            <select id="sortOrder">
+              <option value="upcoming_first">即將開展優先</option>
+              <option value="date_asc">展期由近到遠</option>
+              <option value="date_desc">展期由新到舊</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- 地區 & 檔期切換 -->
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-group-title">📍 展覽區域</span>
+          <div class="pill-group" role="group" aria-label="展覽區域篩選">
+            <button type="button" class="pill-btn active" data-region="all">全部地區</button>
+            <button type="button" class="pill-btn" data-region="國內">🇹🇼 國內展覽</button>
+            <button type="button" class="pill-btn" data-region="國外">🌏 國外展覽</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-title">⏱️ 檔期狀態</span>
+          <div class="pill-group" role="group" aria-label="檔期狀態篩選">
+            <button type="button" class="pill-btn active" data-status="all">全部檔期</button>
+            <button type="button" class="pill-btn" data-status="active">🔥 展出中 / 即將開展</button>
+            <button type="button" class="pill-btn" data-status="ended">📁 已結束（歷屆）</button>
+            <button type="button" class="pill-btn" data-status="saved">⭐ 我的關注 (<span id="savedCountBadge">0</span>)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大核心主題篩選 -->
+      <div class="filter-row filter-row-topics">
+        <div class="filter-group topic-group-wrap">
+          <div class="topic-header">
+            <span class="filter-group-title">🏷️ 核心主題篩選（可複選）</span>
+            <div class="logic-switch" title="切換多選主題的篩選邏輯">
+              <button type="button" class="logic-btn active" data-logic="OR">符合任一主題</button>
+              <button type="button" class="logic-btn" data-logic="AND">同時符合全部勾選</button>
+            </div>
+          </div>
+
+          <div class="topic-pills" role="group" aria-label="四大主題篩選">
+            <button type="button" class="topic-btn" data-topic="輔具">
+              <span class="topic-emoji">🦽</span>
+              <span>輔具</span>
+              <span class="topic-count" id="count-輔具">0</span>
+            </button>
+            <button type="button" class="topic-btn" data-topic="長照">
+              <span class="topic-emoji">🏡</span>
+              <span>長照</span>
+              <span class="topic-count" id="count-長照">0</span>
+            </button>
+            <button type="button" class="topic-btn" data-topic="遠距醫療">
+              <span class="topic-emoji">📡</span>
+              <span>遠距醫療</span>
+              <span class="topic-count" id="count-遠距醫療">0</span>
+            </button>
+            <button type="button" class="topic-btn" data-topic="智慧醫療">
+              <span class="topic-emoji">🤖</span>
+              <span>智慧醫療</span>
+              <span class="topic-count" id="count-智慧醫療">0</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-reset" id="resetFiltersBtn">
+          ↺ 重設所有篩選
+        </button>
+      </div>
+    </section>
+
+    <!-- 結果資訊列 -->
+    <div class="results-toolbar">
+      <p class="results-summary" id="resultsSummary">
+        正在載入展覽資訊...
+      </p>
+      <div class="active-filter-chips" id="activeChips"></div>
+    </div>
+
+    <!-- 展覽卡片列表區 -->
+    <section class="exhibition-grid" id="exhibitionGrid" aria-live="polite">
+      <!-- 由 JavaScript 動態渲染 -->
+    </section>
+
+    <!-- 無符合結果空白狀態 -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-emoji">🌻</div>
+      <h3>找不到符合條件的展覽資訊</h3>
+      <p>建議嘗試取消部分主題勾選、切換地區，或清除搜尋關鍵字。</p>
+      <button type="button" class="btn-primary" id="emptyResetBtn">顯示全部展覽公告</button>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>☀️ YAN 會展情報站</strong>
+        <p>專注「輔具・長照・遠距醫療・智慧醫療」之國內外展覽資訊自動公告平台（期末專案）</p>
+      </div>
+      <div class="footer-right">
+        <p>自動更新機制：每週一 09:00 由爬蟲自動抓取並更新資料</p>
+        <p class="footer-note">資料來源：TWTC 台北世貿、TaiNEX 南港展覽館、ATLife、Cares Expo、REHACARE、MEDICA、H.C.R.、WHX、HIMSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 展覽詳細資訊 Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="關閉視窗">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 爬蟲來源與每週自動排程說明 Modal -->
+  <div class="modal-backdrop hidden" id="crawlerModal" role="dialog" aria-modal="true" aria-labelledby="crawlerModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" id="closeCrawlerModal" aria-label="關閉視窗">✕</button>
+      <h2 id="crawlerModalTitle" class="modal-title">🤖 自動爬蟲與每週排程運作監控</h2>
+      <p class="modal-subtitle">
+        本網站採用「無伺服器自動爬蟲架構（GitHub Actions Cron + Python Scraper）」，每週一自動前往國內外官方展館擷取最新展覽檔期，並透過關鍵字分類引擎過濾出「輔具、長照、遠距醫療、智慧醫療」相關展覽。
+      </p>
+
+      <div class="crawler-overview-grid" id="crawlerOverviewGrid"></div>
+
+      <h3 class="modal-section-heading">📡 爬蟲監測目標清單（國內外展覽來源）</h3>
+      <div class="source-table-wrap">
+        <table class="source-table">
+          <thead>
+            <tr>
+              <th>展覽資訊來源</th>
+              <th>區域</th>
+              <th>同步狀態</th>
+              <th>收錄場次</th>
+            </tr>
+          </thead>
+          <tbody id="crawlerSourcesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="crawler-arch-note">
+        <strong>⚙️ 自動化排程設定：</strong>
+        <code>.github/workflows/weekly-scrape.yml</code>（設定 <code>cron: '0 1 * * 1'</code>，即每週一台灣時間 09:00 自動執行 <code>scraper/scrape_exhibitions.py</code> 並自動發布最新網頁，無須人工手動更新）。
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 離線相容資料（當使用者直接雙擊 index.html 開啟時提供資料；HTTP 模式會優先 fetch 最新 JSON） -->
+  <script src="data/exhibitions_data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

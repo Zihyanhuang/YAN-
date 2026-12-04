@@ -1,0 +1,115 @@
+{
+  "schedule": {
+    "frequency": "weekly",
+    "cron": "0 1 * * 1",
+    "description": "每週一台灣時間 09:00 自動執行爬蟲更新"
+  },
+  "topic_keywords": {
+    "輔具": [
+      "輔具", "福祉", "復健", "輪椅", "義肢", "行動輔助", "無障礙",
+      "assistive", "rehab", "rehabilitation", "rehacare", "mobility", "h.c.r.", "welfare equipment"
+    ],
+    "長照": [
+      "長照", "照顧", "高齡", "銀髮", "日照", "失智", "照護", "養老", "介護",
+      "care", "senior", "elderly", "aging", "long-term care", "nursing", "caretex", "cares expo"
+    ],
+    "遠距醫療": [
+      "遠距醫療", "遠距照護", "遠程醫療", "視訊看診", "居家監測", "數位健康",
+      "telehealth", "telemedicine", "remote monitoring", "virtual care", "rpm", "digital health", "himss"
+    ],
+    "智慧醫療": [
+      "智慧醫療", "醫療科技", "智慧照護", "生醫", "醫療器材", "ai醫療", "智慧醫院",
+      "smart health", "smart healthcare", "medtech", "medical", "medica", "health tech", "healthcare", "whx"
+    ]
+  },
+  "sources": [
+    {
+      "id": "twtc",
+      "name": "台北世貿中心 (TWTC)",
+      "region": "國內",
+      "country": "台灣",
+      "url": "https://www.twtc.com.tw/exhibition.aspx?p=menu1",
+      "parser": "twtc_table"
+    },
+    {
+      "id": "tainex",
+      "name": "台北南港展覽館 (TaiNEX)",
+      "region": "國內",
+      "country": "台灣",
+      "url": "https://www.tainex.com.tw/event/",
+      "parser": "tainex_list"
+    },
+    {
+      "id": "atlife",
+      "name": "ATLife 臺灣輔具暨長期照護大展",
+      "region": "國內",
+      "country": "台灣",
+      "url": "https://www.chanchao.com.tw/ATLife/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "caresexpo",
+      "name": "Cares Expo 台北國際照顧博覽會",
+      "region": "國內",
+      "country": "台灣",
+      "url": "https://www.caresexpo.com/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "healthcare_tw",
+      "name": "台灣醫療科技展 (Healthcare+ Taiwan)",
+      "region": "國內",
+      "country": "台灣",
+      "url": "https://expo.taiwan-healthcare.org/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "rehacare",
+      "name": "REHACARE 德國國際輔具與復健展",
+      "region": "國外",
+      "country": "德國",
+      "url": "https://www.rehacare.com/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "medica",
+      "name": "MEDICA 德國國際醫療器材展",
+      "region": "國外",
+      "country": "德國",
+      "url": "https://www.medica-tradefair.com/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "hcr_jp",
+      "name": "H.C.R. 日本國際福祉機器展",
+      "region": "國外",
+      "country": "日本",
+      "url": "https://www.hcr.or.jp/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "caretex_jp",
+      "name": "CareTEX 日本介護與長照產業展",
+      "region": "國外",
+      "country": "日本",
+      "url": "https://caretex.jp/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "whx_global",
+      "name": "WHX World Health Expo (原 Arab Health)",
+      "region": "國外",
+      "country": "阿聯 / 馬來西亞",
+      "url": "https://www.worldhealthexpo.com/",
+      "parser": "generic_meta"
+    },
+    {
+      "id": "himss",
+      "name": "HIMSS 全球醫療資訊與遠距醫療展",
+      "region": "國外",
+      "country": "美國 / 新加坡",
+      "url": "https://www.himssconference.com/",
+      "parser": "generic_meta"
+    }
+  ]
+}

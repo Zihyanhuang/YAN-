@@ -1,0 +1,28 @@
+{
+  "status": "success",
+  "last_run": "2026-12-04T09:00:00+08:00",
+  "next_run": "2026-12-07T09:00:00+08:00",
+  "schedule_rule": "每週一 09:00 (UTC+8) 自動排程執行",
+  "total_exhibitions": 18,
+  "domestic_count": 8,
+  "international_count": 10,
+  "topic_counts": {
+    "輔具": 12,
+    "長照": 11,
+    "遠距醫療": 9,
+    "智慧醫療": 14
+  },
+  "sources_checked": [
+    { "name": "台北世貿中心 (TWTC)", "region": "國內", "status": "已同步", "matched": 1 },
+    { "name": "台北南港展覽館 (TaiNEX)", "region": "國內", "status": "已同步", "matched": 5 },
+    { "name": "ATLife 臺灣輔具暨長期照護大展", "region": "國內", "status": "已同步", "matched": 2 },
+    { "name": "Cares Expo 台北國際照顧博覽會", "region": "國內", "status": "已同步", "matched": 2 },
+    { "name": "台灣醫療科技展 (Healthcare+ Taiwan)", "region": "國內", "status": "已同步", "matched": 1 },
+    { "name": "REHACARE 德國國際輔具與復健展", "region": "國外", "status": "已同步", "matched": 1 },
+    { "name": "MEDICA 德國國際醫療器材展", "region": "國外", "status": "已同步", "matched": 2 },
+    { "name": "H.C.R. 日本國際福祉機器展", "region": "國外", "status": "已同步", "matched": 2 },
+    { "name": "CareTEX 日本介護與長照產業展", "region": "國外", "status": "已同步", "matched": 1 },
+    { "name": "WHX World Health Expo", "region": "國外", "status": "已同步", "matched": 2 },
+    { "name": "HIMSS 全球醫療資訊與遠距醫療展", "region": "國外", "status": "已同步", "matched": 2 }
+  ]
+}
